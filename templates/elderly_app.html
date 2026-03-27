@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elderly App | {{ app_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <main class="panel app-panel elderly-mode">
+            <section class="page-banner warm-banner">
+                <div>
+                    <p class="eyebrow">Accessible Support</p>
+                    <h1>Daily Check-In</h1>
+                    <p class="lead">Simple buttons, clear prompts, and voice-first flow for medicine and health updates.</p>
+                </div>
+                <div class="actions compact">
+                    <a class="button secondary" href="/">Home</a>
+                    <a class="button ghost" href="/dashboard">Dashboard</a>
+                </div>
+            </section>
+
+            <section class="card command-bar">
+                <label>
+                    Patient ID
+                    <input id="patient-id" type="number" value="2" min="1">
+                </label>
+                <button id="refresh-medications" class="button secondary" type="button">Refresh Medicines</button>
+                <button id="speak-reminder" class="button primary" type="button">Speak Reminder</button>
+            </section>
+
+            <div class="grid two">
+                <section class="card hero-action-card">
+                    <div class="card-topline">
+                        <span class="icon-chip">Voice</span>
+                        <span class="status-chip">Hindi + English</span>
+                    </div>
+                    <h2>Medication Confirmation</h2>
+                    <p class="section-copy">Pick medicine, then answer by big tap button or voice.</p>
+                    <label>
+                        Select medicine
+                        <select id="medication-select"></select>
+                    </label>
+                    <div class="big-actions">
+                        <button id="mark-taken" class="button success xlarge" type="button">Yes, I took it</button>
+                        <button id="mark-missed" class="button danger xlarge" type="button">No, I missed it</button>
+                        <button id="start-voice-confirmation" class="button secondary xlarge" type="button">Reply by Voice</button>
+                    </div>
+                    <pre id="voice-status" class="result-box accent-box">Reminder prompt will appear here.</pre>
+                </section>
+
+                <section class="card elevated-card">
+                    <div class="card-topline">
+                        <span class="icon-chip">Care</span>
+                    </div>
+                    <h2>Add Medication</h2>
+                    <form id="medication-form" class="stack">
+                        <label>
+                            Medicine name
+                            <input type="text" name="name" placeholder="Metformin" required>
+                        </label>
+                        <label>
+                            Dosage
+                            <input type="text" name="dosage" placeholder="500 mg" required>
+                        </label>
+                        <label>
+                            Frequency
+                            <input type="text" name="frequency" placeholder="Twice daily" required>
+                        </label>
+                        <label>
+                            Reminder time
+                            <input type="time" name="reminder_time" required>
+                        </label>
+                        <label>
+                            Instructions
+                            <input type="text" name="instructions" placeholder="Take after breakfast.">
+                        </label>
+                        <button class="button primary" type="submit">Add Medicine</button>
+                    </form>
+                    <pre id="medication-result" class="result-box">Create a medicine schedule for the patient.</pre>
+                </section>
+            </div>
+
+            <div class="grid two">
+                <section class="card elevated-card">
+                    <div class="card-topline">
+                        <span class="icon-chip">Track</span>
+                    </div>
+                    <h2>Symptom and Vitals Check</h2>
+                    <form id="symptom-form" class="stack">
+                        <label>
+                            Symptoms
+                            <input
+                                type="text"
+                                name="symptoms"
+                                placeholder="fever, dizziness, headache"
+                                required
+                            >
+                        </label>
+                        <div class="grid two compact-grid">
+                            <label>
+                                Temperature (F)
+                                <input type="number" step="0.1" name="temperature_f" placeholder="98.6">
+                            </label>
+                            <label>
+                                Sugar
+                                <input type="number" step="0.1" name="sugar_level" placeholder="140">
+                            </label>
+                        </div>
+                        <div class="grid two compact-grid">
+                            <label>
+                                BP Systolic
+                                <input type="number" name="bp_systolic" placeholder="120">
+                            </label>
+                            <label>
+                                BP Diastolic
+                                <input type="number" name="bp_diastolic" placeholder="80">
+                            </label>
+                        </div>
+                        <label>
+                            Notes
+                            <input type="text" name="notes" placeholder="Feeling tired after lunch.">
+                        </label>
+                        <button class="button primary" type="submit">Analyze</button>
+                    </form>
+                    <pre id="symptom-result" class="result-box">Your AI response will appear here.</pre>
+                </section>
+
+                <section class="stack support-stack">
+                    <section class="card emergency-card">
+                        <div class="card-topline">
+                            <span class="icon-chip danger-chip">SOS</span>
+                        </div>
+                        <h2>Emergency Support</h2>
+                        <p class="lead small">One tap emergency help with optional live location capture.</p>
+                        <button id="trigger-sos" class="button danger large" type="button">SOS Emergency</button>
+                        <pre id="sos-result" class="result-box">No SOS event triggered.</pre>
+                    </section>
+
+                    <section class="card reminder-stack-card">
+                        <div class="card-topline">
+                            <span class="icon-chip">Today</span>
+                        </div>
+                        <h3>Today's reminders</h3>
+                        <div id="medication-cards" class="stack"></div>
+                    </section>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

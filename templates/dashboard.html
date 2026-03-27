@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | {{ app_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <main class="panel app-panel dashboard-mode">
+            <section class="page-banner cool-banner">
+                <div>
+                    <p class="eyebrow">Caregiver View</p>
+                    <h1>Dashboard</h1>
+                    <p class="lead">Fast monitoring for medication adherence, health risk, alerts, and SOS events.</p>
+                </div>
+                <div class="actions compact">
+                    <a class="button secondary" href="/">Home</a>
+                    <a class="button ghost" href="/elderly-app">Elderly App</a>
+                </div>
+            </section>
+
+            <section class="card command-bar">
+                <label>
+                    Patient ID
+                    <input id="dashboard-patient-id" type="number" value="2" min="1">
+                </label>
+                <button id="load-dashboard" class="button primary" type="button">Load Dashboard</button>
+            </section>
+
+            <div class="grid four">
+                <section class="card stat premium-stat">
+                    <p class="eyebrow">Patient</p>
+                    <h2 id="patient-name">Sharma Ji</h2>
+                    <p id="patient-language" class="meta">Language: hi-IN</p>
+                </section>
+                <section class="card stat premium-stat">
+                    <p class="eyebrow">Risk</p>
+                    <h2 id="risk-score">22</h2>
+                    <p id="risk-level" class="meta">Low risk</p>
+                </section>
+                <section class="card stat premium-stat">
+                    <p class="eyebrow">Missed Streak</p>
+                    <h2 id="missed-streak">0</h2>
+                    <p class="meta">Consecutive missed confirmations</p>
+                </section>
+                <section class="card stat premium-stat">
+                    <p class="eyebrow">Alerts</p>
+                    <h2 id="alert-count">0</h2>
+                    <p class="meta">Recent notifications and escalations</p>
+                </section>
+            </div>
+
+            <div class="grid two">
+                <section class="card elevated-card">
+                    <div class="card-topline">
+                        <span class="icon-chip">Live</span>
+                    </div>
+                    <h2>Status Summary</h2>
+                    <ul id="status-summary" class="list-clean">
+                        <li>Load the dashboard to see live alerts and AI summaries.</li>
+                    </ul>
+                </section>
+                <section class="card elevated-card">
+                    <div class="card-topline">
+                        <span class="icon-chip">SOS</span>
+                    </div>
+                    <h2>Latest SOS</h2>
+                    <div id="sos-summary" class="result-box accent-box">No SOS triggered.</div>
+                </section>
+            </div>
+
+            <div class="grid two">
+                <section class="card elevated-card">
+                    <div class="card-topline">
+                        <span class="icon-chip">Meds</span>
+                    </div>
+                    <h2>Medications</h2>
+                    <div id="medication-table" class="table-wrap"></div>
+                </section>
+                <section class="card elevated-card">
+                    <div class="card-topline">
+                        <span class="icon-chip">Log</span>
+                    </div>
+                    <h2>Recent Confirmations</h2>
+                    <div id="confirmation-table" class="table-wrap"></div>
+                </section>
+            </div>
+
+            <div class="grid two">
+                <section class="card elevated-card">
+                    <div class="card-topline">
+                        <span class="icon-chip">Alert</span>
+                    </div>
+                    <h2>Alerts</h2>
+                    <div id="alert-table" class="table-wrap"></div>
+                </section>
+                <section class="card elevated-card">
+                    <div class="card-topline">
+                        <span class="icon-chip">Vitals</span>
+                    </div>
+                    <h2>Latest Health Log</h2>
+                    <div id="latest-log" class="health-log-card result-box">No health data yet.</div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="landing-page">
+    <div class="page-shell">
+        <header class="hero hero-home">
+            <div class="hero-copy flagship">
+                <div class="pill-row">
+                    <span class="pill">Voice First</span>
+                    <span class="pill">Caregiver Dashboard</span>
+                    <span class="pill">Risk AI</span>
+                </div>
+                <p class="eyebrow">Intelligent Elderly Care Companion</p>
+                <h1>{{ app_name }}</h1>
+                <p class="lead">
+                    A hackathon-ready care experience that feels calm for elderly users and sharp for judges:
+                    reminders, voice replies, health scoring, SOS alerts, and live caregiver visibility.
+                </p>
+                <div class="actions">
+                    <a class="button primary" href="/elderly-app">Open Elderly App</a>
+                    <a class="button secondary" href="/dashboard">Open Caregiver Dashboard</a>
+                    <a class="button ghost" href="/login">Login</a>
+                </div>
+                <div class="hero-metrics">
+                    <div class="metric">
+                        <strong>Hindi + English</strong>
+                        <span>Voice interaction support</span>
+                    </div>
+                    <div class="metric">
+                        <strong>0-100 Score</strong>
+                        <span>AI risk visibility</span>
+                    </div>
+                    <div class="metric">
+                        <strong>SOS + Streaks</strong>
+                        <span>Instant escalation logic</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card spotlight">
+                <div class="spotlight-badge">Judge Demo Flow</div>
+                <h2>1 minute story that lands</h2>
+                <ol class="story-list">
+                    <li>App asks: "Did you take your medicine?"</li>
+                    <li>Patient taps Yes/No or answers by voice.</li>
+                    <li>Missed dose creates alert and streak instantly.</li>
+                    <li>Dashboard shows health risk, alerts, and SOS history.</li>
+                </ol>
+                <div class="result-box subtle-box">Patient demo login: `patient@sanjeevani.ai / demo1234`</div>
+            </div>
+        </header>
+
+        <main class="panel glass-panel">
+            <div class="section-intro">
+                <p class="eyebrow">System Highlights</p>
+                <h2>Built to feel usable, not just functional</h2>
+            </div>
+
+            <div class="grid three">
+                <section class="card feature-card">
+                    <div class="icon-chip">01</div>
+                    <h3>Clean API foundation</h3>
+                    <pre class="result-box soft-box">POST /login
+POST /add_medication
+POST /confirm_medication
+POST /add_symptoms
+GET  /get_alerts
+POST /sos</pre>
+                </section>
+
+                <section class="card feature-card">
+                    <div class="icon-chip">02</div>
+                    <h3>Demo-friendly intelligence</h3>
+                    <ul class="list-clean">
+                        <li>Missed dose streak detection</li>
+                        <li>Risk score from 0 to 100</li>
+                        <li>Voice confirmation flow</li>
+                        <li>Optional SOS location capture</li>
+                    </ul>
+                </section>
+
+                <section class="card feature-card">
+                    <div class="icon-chip">03</div>
+                    <h3>Seeded accounts</h3>
+                    <pre class="result-box soft-box">Patient
+patient@sanjeevani.ai
+demo1234
+
+Caregiver
+caregiver@sanjeevani.ai
+demo1234</pre>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
